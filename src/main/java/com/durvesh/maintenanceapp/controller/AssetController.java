@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.durvesh.maintenanceapp.model.Asset;
 import com.durvesh.maintenanceapp.service.AssetService;
 
+import jakarta.validation.Valid;
+
 @CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/api/assets")
@@ -27,7 +29,7 @@ public class AssetController {
     }
 
     @PostMapping
-    public Asset createAsset(@RequestBody Asset asset) {
+    public Asset createAsset(@Valid @RequestBody Asset asset) {
         return assetService.createAsset(asset);
     }
 
@@ -48,7 +50,7 @@ public class AssetController {
     
     @PutMapping("/{id}")
     public Asset updateAsset(@PathVariable Long id, 
-    						 @RequestBody Asset updatedAsset) {
+    						 @Valid @RequestBody Asset updatedAsset) {
     	
     	return assetService.updateAsset(id, updatedAsset);
     	

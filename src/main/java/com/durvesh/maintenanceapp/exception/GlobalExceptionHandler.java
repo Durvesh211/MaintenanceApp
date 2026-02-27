@@ -2,6 +2,7 @@ package com.durvesh.maintenanceapp.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -22,5 +23,21 @@ public class GlobalExceptionHandler {
         body.put("message", ex.getMessage());
 
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
+    }
+    
+    
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<Object> handleValidException (org.springframework.web.bind.MethodArgumentNotValidException ex) {
+
+        Map<String, String> errors = new HashMap<>();
+     
+        for(FieldError error: ex.getBindingResult().getFieldErrors()) {
+        	String fieldName = error.getField();
+        	String message = error.getDefaultMessage();
+        	errors.put(fieldName, message);
+        }
+
+
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
     }
 }

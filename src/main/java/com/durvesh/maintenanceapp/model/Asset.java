@@ -8,19 +8,29 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name="assets")
 public class Asset {
 	
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
+	
+	@NotBlank(message="Name is Required")
+	@Size(min = 2, max = 50, message="Name must be in 2 to 50 characters")
 	@Column(nullable = false)
 	private String name;
+	
+	@NotBlank(message="Type is Required")
 	@Column(nullable = false)
 	private String type;
 	
+	@NotBlank(message="Location is Required")
 	private String location;	
 	
 	@Enumerated(EnumType.STRING)
