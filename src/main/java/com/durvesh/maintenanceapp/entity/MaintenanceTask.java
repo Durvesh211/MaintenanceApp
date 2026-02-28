@@ -2,19 +2,21 @@ package com.durvesh.maintenanceapp.entity;
 
 import java.time.LocalDate;
 
-
-
-
-import com.durvesh.maintenanceapp.model.Asset;
+import com.durvesh.maintenanceapp.model.Priority;
+import com.durvesh.maintenanceapp.model.TaskStatus;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+	
 @Entity
 @Table(name = "maintenance_tasks")
 public class MaintenanceTask {
@@ -30,22 +32,24 @@ public class MaintenanceTask {
 
     private String description;
 
-    private String priority; // LOW, MEDIUM, HIGH
+    @Enumerated(EnumType.STRING)
+    private Priority priority; // LOW, MEDIUM, HIGH
 
-    private String status; // OPEN, IN_PROGRESS, COMPLETED
+    @Enumerated(EnumType.STRING)
+    private TaskStatus status; // OPEN, IN_PROGRESS, COMPLETED
 
     private LocalDate scheduledDate;
     
  // MANY tasks -> ONE asset
-    @ManyToOne
+    @ManyToOne(fetch =FetchType.LAZY)
     @JoinColumn(name = "asset_id", nullable = false)
     private Asset asset;
 
     public MaintenanceTask() {
     }
 
-    public MaintenanceTask(String title, String description, String priority,
-                           String status, LocalDate scheduledDate, Asset asset) {
+    public MaintenanceTask(String title, String description, Priority priority,
+                           TaskStatus status, LocalDate scheduledDate, Asset asset) {
         this.title = title;
         this.description = description;
         this.priority = priority;
@@ -55,7 +59,7 @@ public class MaintenanceTask {
     }
     
 
-    public boolean isCompleted() {   // 👈 must be isCompleted for boolean
+    public boolean isCompleted() {  
         return completed;
     }
 
@@ -87,19 +91,19 @@ public class MaintenanceTask {
 		this.description = description;
 	}
 
-	public String getPriority() {
+	public Priority getPriority() {
 		return priority;
 	}
 
-	public void setPriority(String priority) {
+	public void setPriority(Priority priority) {
 		this.priority = priority;
 	}
 
-	public String getStatus() {
+	public TaskStatus getStatus() {
 		return status;
 	}
 
-	public void setStatus(String status) {
+	public void setStatus(TaskStatus status) {
 		this.status = status;
 	}
 

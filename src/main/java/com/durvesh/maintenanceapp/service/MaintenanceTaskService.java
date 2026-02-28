@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.durvesh.maintenanceapp.entity.Asset;
 import com.durvesh.maintenanceapp.entity.MaintenanceTask;
-import com.durvesh.maintenanceapp.model.Asset;
 import com.durvesh.maintenanceapp.repository.AssetRepository;
 import com.durvesh.maintenanceapp.repository.MaintenanceTaskRepository;
 

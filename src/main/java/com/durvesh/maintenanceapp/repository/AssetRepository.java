@@ -1,11 +1,18 @@
 package com.durvesh.maintenanceapp.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.durvesh.maintenanceapp.model.Asset;
+import com.durvesh.maintenanceapp.entity.Asset;
 
 @Repository
 public interface AssetRepository extends JpaRepository<Asset,Long>{
+	
+	
+	List<Asset> findByNameContainingIgnoreCase(String name);
+	List<Asset> findByStatusIgnoreCase(String status);
+	List<Asset> findByNameContainingIgnoreCaseAndStatusIgnoreCase(String name, String status);
 
 }

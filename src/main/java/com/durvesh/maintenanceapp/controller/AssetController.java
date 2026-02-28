@@ -2,6 +2,8 @@ package com.durvesh.maintenanceapp.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,9 +12,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.durvesh.maintenanceapp.model.Asset;
+import com.durvesh.maintenanceapp.dto.AssetRequestDTO;
+import com.durvesh.maintenanceapp.dto.AssetResponseDTO;
+import com.durvesh.maintenanceapp.entity.Asset;
 import com.durvesh.maintenanceapp.service.AssetService;
 
 import jakarta.validation.Valid;
@@ -24,18 +29,19 @@ public class AssetController {
 
     private final AssetService assetService;
 
+    
     public AssetController(AssetService assetService) {
         this.assetService = assetService;
     }
 
     @PostMapping
-    public Asset createAsset(@Valid @RequestBody Asset asset) {
+    public AssetResponseDTO createAsset(@Valid @RequestBody AssetRequestDTO asset) {
         return assetService.createAsset(asset);
     }
 
     @GetMapping
-    public List<Asset> getAllAssets() {
-        return assetService.getAllAssets();
+    public Page<AssetResponseDTO> getAllAssets(Pageable pageable) {
+        return assetService.getAllAssets(pageable);
     }
 
     @GetMapping("/{id}")
@@ -53,6 +59,13 @@ public class AssetController {
     						 @Valid @RequestBody Asset updatedAsset) {
     	
     	return assetService.updateAsset(id, updatedAsset);
+    	
+    }
+    
+    @GetMapping("/search")
+    public List<Asset> searchAssets(@RequestParam(required=false) String name, @RequestParam (required=false) String status){
+    	
+    	return assetService.searchAssets(name, status);
     	
     }
 }
