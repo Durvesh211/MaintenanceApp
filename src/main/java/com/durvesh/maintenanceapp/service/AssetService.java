@@ -18,12 +18,14 @@ import com.durvesh.maintenanceapp.repository.AssetRepository;
 import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class AssetService {
 	
 	
 	private final AssetRepository assetRepository;
 
 
+	
     public AssetService(AssetRepository assetRepository) {
         this.assetRepository = assetRepository;
     }
@@ -48,8 +50,8 @@ public class AssetService {
 		Asset saved = assetRepository.save(existing);
 		return mapToResponseDTO(saved);
 	}
-	
-    
+
+
 	public List<Asset> searchAssets(String name, String status){
 		if (name!= null&& status!=null) {
 			return assetRepository.findByNameContainingIgnoreCaseAndStatusIgnoreCase(name, status);
@@ -76,8 +78,8 @@ public class AssetService {
 		return mapToResponseDTO(saved);
 		
 	}
-	
-	
+
+
 	public AssetResponseDTO mapToResponseDTO(Asset asset) {
 		AssetResponseDTO dto = new AssetResponseDTO();
 		dto.setId(asset.getId());
@@ -87,7 +89,7 @@ public class AssetService {
 		dto.setStatus(asset.getStatus().name());
 		return dto;	
 	}
-	
+
 	public Page<AssetResponseDTO> getAllAssets (Pageable pageable) {
 		Page<Asset> assetPage = assetRepository.findAll(pageable);
 		List<AssetResponseDTO> dtoList = new ArrayList<>();

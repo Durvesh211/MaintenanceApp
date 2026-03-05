@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.durvesh.maintenanceapp.entity.Asset;
 import com.durvesh.maintenanceapp.entity.MaintenanceTask;
+import com.durvesh.maintenanceapp.exception.ResourceNotFoundException;
 import com.durvesh.maintenanceapp.repository.AssetRepository;
 import com.durvesh.maintenanceapp.repository.MaintenanceTaskRepository;
 
@@ -37,7 +38,7 @@ public class MaintenanceTaskService {
     
     public MaintenanceTask markCompleted(Long taskId) {
         MaintenanceTask task = taskRepository.findById(taskId)
-                .orElseThrow(() -> new RuntimeException("Task not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Task not found"));
 
 
    //     task.setAsset(assets);

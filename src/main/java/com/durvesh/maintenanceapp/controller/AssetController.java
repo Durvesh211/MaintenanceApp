@@ -40,8 +40,8 @@ public class AssetController {
     }
 
     @PostMapping
-    public AssetResponseDTO createAsset(@Valid @RequestBody AssetRequestDTO asset) {
-        return assetService.createAsset(asset);
+    public ResponseEntity<ApiResponse<@Valid AssetRequestDTO>> createAsset(@Valid @RequestBody AssetRequestDTO asset) {
+        return ResponseEntity.ok(new ApiResponse<>(true, "Asset created successfully", asset));
     }
 
     @GetMapping
