@@ -2,9 +2,6 @@ package com.durvesh.maintenanceapp.entity;
 
 import java.time.LocalDate;
 
-import com.durvesh.maintenanceapp.model.Priority;
-import com.durvesh.maintenanceapp.model.TaskStatus;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

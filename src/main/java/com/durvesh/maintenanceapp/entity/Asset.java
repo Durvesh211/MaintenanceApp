@@ -1,7 +1,5 @@
 package com.durvesh.maintenanceapp.entity;
 
-import com.durvesh.maintenanceapp.model.AssetStatus;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

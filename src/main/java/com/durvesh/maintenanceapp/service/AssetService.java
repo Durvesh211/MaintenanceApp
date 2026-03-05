@@ -11,8 +11,8 @@ import org.springframework.stereotype.Service;
 import com.durvesh.maintenanceapp.dto.AssetRequestDTO;
 import com.durvesh.maintenanceapp.dto.AssetResponseDTO;
 import com.durvesh.maintenanceapp.entity.Asset;
+import com.durvesh.maintenanceapp.entity.AssetStatus;
 import com.durvesh.maintenanceapp.exception.ResourceNotFoundException;
-import com.durvesh.maintenanceapp.model.AssetStatus;
 import com.durvesh.maintenanceapp.repository.AssetRepository;
 
 import jakarta.transaction.Transactional;
@@ -23,18 +23,10 @@ public class AssetService {
 	
 	private final AssetRepository assetRepository;
 
-    // Constructor Injection (BEST PRACTICE)
+
     public AssetService(AssetRepository assetRepository) {
         this.assetRepository = assetRepository;
     }
-//
-//    public Asset createAsset(Asset asset) {
-//        return assetRepository.save(asset);
-//    }
-//
-//    public Page<Asset> getAllAssets(Pageable pageable) {
-//        return assetRepository.findAll(pageable);
-//    }
 
     public Asset getAssetById(Long id) {
         return assetRepository.findById(id)
@@ -47,13 +39,14 @@ public class AssetService {
     }
 
     @Transactional
-	public Asset updateAsset(Long id, Asset updatedAsset) {
+	public AssetResponseDTO updateAsset(Long id, AssetRequestDTO dto) {
 		Asset existing = assetRepository.findById(id).orElseThrow(()-> new RuntimeException("Asset not found"));
-		existing.setLocation(updatedAsset.getLocation());
-		existing.setName(updatedAsset.getName());
-		existing.setStatus(updatedAsset.getStatus());
-		existing.setType(updatedAsset.getType());
-		return assetRepository.save(existing);
+		existing.setLocation(dto.getLocation());
+		existing.setName(dto.getName());
+		existing.setStatus(AssetStatus.valueOf(dto.getStatus()));
+		existing.setType(dto.getType());
+		Asset saved = assetRepository.save(existing);
+		return mapToResponseDTO(saved);
 	}
 	
     
@@ -102,16 +95,6 @@ public class AssetService {
 			dtoList.add(mapToResponseDTO(asset));
 		}
 		Page<AssetResponseDTO> dtoPage = new PageImpl<>(dtoList, assetPage.getPageable(), assetPage.getTotalElements() );
-		return dtoPage;
-		                                                                                                                           
+		return dtoPage;                                                                                                                        
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-
 }

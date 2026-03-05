@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,7 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.durvesh.maintenanceapp.config.JwtUtil;
+import com.durvesh.maintenanceapp.dto.ApiResponse;
 import com.durvesh.maintenanceapp.dto.AssetRequestDTO;
 import com.durvesh.maintenanceapp.dto.AssetResponseDTO;
 import com.durvesh.maintenanceapp.entity.Asset;
@@ -27,11 +29,14 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/assets")
 public class AssetController {
 
+    private final JwtUtil jwtUtil;
+
     private final AssetService assetService;
 
     
-    public AssetController(AssetService assetService) {
+    public AssetController(AssetService assetService, JwtUtil jwtUtil) {
         this.assetService = assetService;
+        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping
@@ -40,8 +45,10 @@ public class AssetController {
     }
 
     @GetMapping
-    public Page<AssetResponseDTO> getAllAssets(Pageable pageable) {
-        return assetService.getAllAssets(pageable);
+    public ResponseEntity<ApiResponse<Page<AssetResponseDTO>>> getAllAssets(Pageable pageable) {
+    	Page<AssetResponseDTO> page = assetService.getAllAssets(pageable);
+    	System.out.println("hit endpoint");
+    	return ResponseEntity.ok(new ApiResponse<>(true, "Asset fetched Successfully",page));
     }
 
     @GetMapping("/{id}")
@@ -53,12 +60,15 @@ public class AssetController {
     public void deleteAsset(@PathVariable Long id) {
         assetService.deleteAsset(id);
     }
-    
+    // Method changed 
+  //  public ResponseEntity<AssetResponseDTO> updateAsset(@PathVariable Long id, 
     @PutMapping("/{id}")
-    public Asset updateAsset(@PathVariable Long id, 
-    						 @Valid @RequestBody Asset updatedAsset) {
+    public ResponseEntity<ApiResponse<AssetResponseDTO>> updateAsset(@PathVariable Long id, 
+    						 @Valid @RequestBody AssetRequestDTO dto) {
     	
-    	return assetService.updateAsset(id, updatedAsset);
+    	AssetResponseDTO created = assetService.createAsset(dto);
+    	
+    	return ResponseEntity.ok(new ApiResponse<>(true, "Asset Created", created));
     	
     }
     

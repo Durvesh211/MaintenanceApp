@@ -1,4 +1,4 @@
-package com.durvesh.maintenanceapp.model;
+package com.durvesh.maintenanceapp.entity;
 
 public enum Priority {
 
